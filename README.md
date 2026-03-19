@@ -106,7 +106,7 @@ These strings are `cfstr` types. This means they, internally, are `CFString` typ
 
 Take note of the flags, some strings are UTF16 and some are UTF8. This is a deliberate decision by the compiler to save space in the binary, since UTF16 strings take up more space than UTF8 strings. The compiler will choose the encoding based on the characters in the string.
 
-![String Literals Section](Assets/StringLiterals.png)
+![String Literals Section](Assets/stringLiterals.png)
 
 Following the references, we see the UTF16 strings referenced as `ustring` with UTF8 strings referenced as `cstring`. AKA: Unicode string and C string, respectively.
 
