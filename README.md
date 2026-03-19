@@ -122,8 +122,71 @@ We can reimplement this decryption logic [in Python](decryptor.py) to retrieve t
 
 ## Objective-C Functions: Une ruse fonctionnelle
 
-// TODO: Write this
+At compile time, most Objective-C method calls are not hard-linked like in C/C++. Instead, they are dispatched at runtime through objc_msgSend.
+
+This means that a call like:
+
+```objc
+[result doSomething];
+```
+
+becomes:
+
+```c
+objc_msgSend(result, @selector(doSomething));
+```
+
+### Why This Matters for Reverse Engineering
+
+From a reverse engineering perspective, this creates two key challenges:
+
+- Loss of direct call graph clarity
+- Instead of explicit function calls, you see generic objc_msgSend calls with selectors as arguments. This makes it harder to statically trace execution flow.
+
+Selectors are indirect identifiers. The real “function name” becomes the selector string ("doSomething"), which may or may not be easily visible depending on stripping or obfuscation.
+
+Furthemore, these resolution to these selectors don't have to appear in the binary at all if the app is using dynamic features to construct selectors at runtime (e.g., using NSSelectorFromString). It could also be linked from a dynamic library (`Frameworks` folder), making it even more opaque.
+
+If anything, you can say Objective-C functions are a ruse to actual functions.
 
 ## Swift Mangling in a Compiled Binary: Technical Details
 
-//TODO: Write this
+Unlike Objective-C, Swift is largely statically dispatched and strongly typed. To support this, Swift encodes extensive type and scope information directly into symbol names through name mangling.
+
+This is why Swift functions look like this in a disassembler:
+
+`_TtC31EncryptedAssetDecryptionExample12FileUnzipper`
+
+At first glance, this looks unreadable—but it’s actually structured.
+
+### Anatomy of a Mangled Swift Symbol
+
+Take:
+
+`_TtC31EncryptedAssetDecryptionExample12FileUnzipper`
+
+This breaks down into:
+
+- _TtC → Swift class symbol
+- 31 → length of module name
+- EncryptedAssetDecryptionExample → module name
+- 12 → length of class name
+- FileUnzipper → class name
+
+Swift encodes:
+
+- Module names
+- Class names
+- Function names
+- Parameter types
+- Return types
+- All into a single symbol.
+
+#### Why Swift Uses Mangling
+
+- Function overloading
+- Multiple functions with the same name but different signatures
+- Strong typing
+- Type information must be preserved at the symbol level
+- Namespaces (modules)
+- Prevent symbol collisions across libraries
