@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		96D336552F69DE330037C1BB /* ZipArchive in Frameworks */ = {isa = PBXBuildFile; productRef = 96D336542F69DE330037C1BB /* ZipArchive */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		96D336332F69D8A30037C1BB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		96AFC07D2F6A7C7700D9AD6C /* EncryptedAssetDecryptionExample.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = EncryptedAssetDecryptionExample.xctestplan; sourceTree = "<group>"; };
 		96D336252F69D8A20037C1BB /* EncryptedAssetDecryptionExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EncryptedAssetDecryptionExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		96D336322F69D8A30037C1BB /* EncryptedAssetDecryptionExampleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EncryptedAssetDecryptionExampleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		96D3363C2F69D8A30037C1BB /* EncryptedAssetDecryptionExampleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EncryptedAssetDecryptionExampleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -52,6 +57,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				96D336552F69DE330037C1BB /* ZipArchive in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,6 +81,7 @@
 		96D3361C2F69D8A20037C1BB = {
 			isa = PBXGroup;
 			children = (
+				96AFC07D2F6A7C7700D9AD6C /* EncryptedAssetDecryptionExample.xctestplan */,
 				96D336272F69D8A20037C1BB /* EncryptedAssetDecryptionExample */,
 				96D336352F69D8A30037C1BB /* EncryptedAssetDecryptionExampleTests */,
 				96D3363F2F69D8A30037C1BB /* EncryptedAssetDecryptionExampleUITests */,
@@ -112,6 +119,7 @@
 			);
 			name = EncryptedAssetDecryptionExample;
 			packageProductDependencies = (
+				96D336542F69DE330037C1BB /* ZipArchive */,
 			);
 			productName = EncryptedAssetDecryptionExample;
 			productReference = 96D336252F69D8A20037C1BB /* EncryptedAssetDecryptionExample.app */;
@@ -195,6 +203,9 @@
 			);
 			mainGroup = 96D3361C2F69D8A20037C1BB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				96D336532F69DE330037C1BB /* XCRemoteSwiftPackageReference "ZipArchive" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 96D336262F69D8A20037C1BB /* Products */;
 			projectDirPath = "";
@@ -416,6 +427,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/EncryptedAssetDecryptionExample/EncryptedAssetDecryptionExample-Bridging-Header.h";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -448,6 +460,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/EncryptedAssetDecryptionExample/EncryptedAssetDecryptionExample-Bridging-Header.h";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -578,6 +591,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		96D336532F69DE330037C1BB /* XCRemoteSwiftPackageReference "ZipArchive" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ZipArchive/ZipArchive";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		96D336542F69DE330037C1BB /* ZipArchive */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 96D336532F69DE330037C1BB /* XCRemoteSwiftPackageReference "ZipArchive" */;
+			productName = ZipArchive;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 96D3361D2F69D8A20037C1BB /* Project object */;
 }

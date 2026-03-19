@@ -1,0 +1,38 @@
+{
+  "configurations" : [
+    {
+      "id" : "D92E2C0A-91FD-48C6-99D2-88438DB3EAA7",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:EncryptedAssetDecryptionExample.xcodeproj",
+      "identifier" : "96D336242F69D8A20037C1BB",
+      "name" : "EncryptedAssetDecryptionExample"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:EncryptedAssetDecryptionExample.xcodeproj",
+        "identifier" : "96D336312F69D8A30037C1BB",
+        "name" : "EncryptedAssetDecryptionExampleTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:EncryptedAssetDecryptionExample.xcodeproj",
+        "identifier" : "96D3363B2F69D8A30037C1BB",
+        "name" : "EncryptedAssetDecryptionExampleUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
