@@ -120,7 +120,7 @@ With the correct function naming and variable names, we can see that the functio
 
 We can reimplement this decryption logic [in Python](decryptor.py) to retrieve the original encryption key, which can then be used to decrypt the encrypted asset in the app bundle.
 
-## Objective-C Functions: Une ruse fonctionnelle
+## Objective-C Functions
 
 At compile time, most Objective-C method calls are not hard-linked like in C/C++. Instead, they are dispatched at runtime through objc_msgSend.
 
@@ -185,7 +185,6 @@ Swift encodes:
 #### Why Swift Uses Mangling
 
 - Function overloading
-- Multiple functions with the same name but different signatures
 - Strong typing
 - Type information must be preserved at the symbol level
 - Namespaces (modules)
